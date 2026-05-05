@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Icons - Watch Grid Parity</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <p class="eyebrow">Canvas Core</p>
+        <h1>Watch Grid Parity</h1>
+        <p class="subtitle">
+          Единое поле сот, непрерывный radial scale, аккуратный warp и плавный
+          ease-out без bounce.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="scene-panel">
+          <div class="scene-meta">
+            <span id="visibleCount">visible: 0</span>
+            <span id="cameraSpeed">speed: 0.00</span>
+          </div>
+          <div id="scene" class="scene" aria-label="Watch Grid Scene">
+            <canvas id="gridCanvas"></canvas>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Parity controls">
+          <h2>Dynamics</h2>
+
+          <label class="control" for="bubbleSize">
+            <div class="control-head">
+              <span>Bubble size</span>
+              <output id="bubbleSizeValue" for="bubbleSize"></output>
+            </div>
+            <input id="bubbleSize" name="bubbleSize" type="range" min="40" max="184" step="1" />
+          </label>
+
+          <label class="control" for="peripheralScale">
+            <div class="control-head">
+              <span>Peripheral scale</span>
+              <output id="peripheralScaleValue" for="peripheralScale"></output>
+            </div>
+            <input
+              id="peripheralScale"
+              name="peripheralScale"
+              type="range"
+              min="0.12"
+              max="1.1"
+              step="0.01"
+            />
+          </label>
+
+          <label class="control" for="centerScale">
+            <div class="control-head">
+              <span>Center scale</span>
+              <output id="centerScaleValue" for="centerScale"></output>
+            </div>
+            <input id="centerScale" name="centerScale" type="range" min="0.95" max="3.6" step="0.01" />
+          </label>
+
+          <label class="control" for="focusRadius">
+            <div class="control-head">
+              <span>Focus radius</span>
+              <output id="focusRadiusValue" for="focusRadius"></output>
+            </div>
+            <input id="focusRadius" name="focusRadius" type="range" min="140" max="840" step="2" />
+          </label>
+
+          <label class="control" for="farFadeStartRatio">
+            <div class="control-head">
+              <span>Far fade start</span>
+              <output id="farFadeStartRatioValue" for="farFadeStartRatio"></output>
+            </div>
+            <input id="farFadeStartRatio" name="farFadeStartRatio" type="range" min="0.2" max="1.2" step="0.01" />
+          </label>
+
+          <label class="control" for="gapPx">
+            <div class="control-head">
+              <span>Gap px</span>
+              <output id="gapPxValue" for="gapPx"></output>
+            </div>
+            <input id="gapPx" name="gapPx" type="range" min="1" max="100" step="0.1" />
+          </label>
+
+          <label class="control" for="follow">
+            <div class="control-head">
+              <span>Follow</span>
+              <output id="followValue" for="follow"></output>
+            </div>
+            <input id="follow" name="follow" type="range" min="0.08" max="0.9" step="0.01" />
+          </label>
+
+          <label class="control" for="inertia">
+            <div class="control-head">
+              <span>Inertia</span>
+              <output id="inertiaValue" for="inertia"></output>
+            </div>
+            <input id="inertia" name="inertia" type="range" min="0.82" max="1.96" step="0.01" />
+          </label>
+
+          <section class="control-group" aria-label="Icons controls">
+            <h3>Icons</h3>
+            <input
+              id="iconUploadInput"
+              class="visually-hidden"
+              type="file"
+              accept=".svg,image/svg+xml"
+              multiple
+            />
+            <div class="action-row">
+              <button id="iconUploadButton" type="button">Upload SVG icons</button>
+              <button id="iconResetButton" type="button">Reset icons</button>
+            </div>
+            <p class="note" id="iconPackCount">icons: 0 · mode: default</p>
+            <p class="note icon-pack-status" id="iconPackStatus">default circles mode</p>
+          </section>
+
+          <section class="control-group" aria-label="Color controls">
+            <h3>Colors</h3>
+
+            <label class="control color-control" for="sceneBackgroundColor">
+              <div class="control-head">
+                <span>Scene background</span>
+                <output id="sceneBackgroundColorValue" for="sceneBackgroundColor"></output>
+              </div>
+              <input id="sceneBackgroundColor" name="sceneBackgroundColor" type="color" />
+            </label>
+
+            <label class="control color-control" for="circleColor">
+              <div class="control-head">
+                <span>Circle color</span>
+                <output id="circleColorValue" for="circleColor"></output>
+              </div>
+              <input id="circleColor" name="circleColor" type="color" />
+            </label>
+
+            <label class="control color-control" for="iconTintColor">
+              <div class="control-head">
+                <span>Icon tint</span>
+                <output id="iconTintColorValue" for="iconTintColor"></output>
+              </div>
+              <input id="iconTintColor" name="iconTintColor" type="color" />
+            </label>
+          </section>
+
+          <p class="note" id="metricsNote">overlap: 0 · min gap: 0.00</p>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
